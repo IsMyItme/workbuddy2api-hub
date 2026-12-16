@@ -111,6 +111,19 @@ func protocolHints(route string, body, out protocolObject) error {
 				return errProtocolInput
 			}
 		}
+		// Anthropic Messages API (effort beta): top-level effort mirrors the
+		// chat route's reasoning.effort. Map it to reasoning_effort so the
+		// downstream effort policy applies the same way.
+		if v := body["effort"]; v != nil {
+			s, ok := v.(string)
+			if !ok || strings.TrimSpace(s) == "" {
+				return errProtocolInput
+			}
+			if body["thinking"] != nil {
+				return errProtocolInput
+			}
+			out["reasoning_effort"] = strings.ToLower(strings.TrimSpace(s))
+		}
 	}
 	return nil
 }

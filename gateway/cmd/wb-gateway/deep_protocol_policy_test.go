@@ -14,6 +14,8 @@ func TestDeepProtocolPolicy(t *testing.T) {
 		{"chat", `{"messages":[{"role":"system","content":"A"},{"role":"developer","content":"B"},{"role":"user","content":"C"}],"reasoning":{"effort":"AUDIT"},"modalities":["text"],"user":"client"}`},
 		{"responses", `{"instructions":"A","input":[{"role":"developer","content":"B"},{"role":"user","content":"C"}],"background":false,"max_tool_calls":2,"reasoning":{"effort":"audit"},"safety_identifier":"local","user":"client"}`},
 		{"messages", `{"system":"A","messages":[{"role":"developer","content":"B"},{"role":"user","content":"C"}],"output_config":{"effort":"audit"},"metadata":{"user_id":"client"},"context_management":{"edits":[]},"speed":"standard","cache_control":{"type":"ephemeral"}}`},
+		{"messages", `{"system":"A","messages":[{"role":"user","content":"C"}],"effort":"high"}`},
+		{"messages", `{"system":"A","messages":[{"role":"user","content":"C"}],"effort":"MAX"}`},
 	} {
 		t.Run(tc.route, func(t *testing.T) {
 			body := protocolTestBody(t, tc.raw)
