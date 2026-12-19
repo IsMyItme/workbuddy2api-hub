@@ -1838,6 +1838,16 @@ def _auth_headers(acct, config=None):
     token = acct.access_token() if isinstance(acct, RaccoonAccount) else _strip_bearer(acct)
     if token:
         h["Authorization"] = "Bearer " + token
+    # The desktop client sends its bound device id on every authenticated
+    # request, not only during device binding. Omitting it here makes the
+    # traffic distinguishable from the official client and can trigger the
+    # upstream anti-abuse check (200109 临时限制).
+    try:
+        dev = str(acct.auth.get("client_device_id") or "").strip()
+        if dev:
+            h["X-Client-Device-ID"] = dev
+    except Exception:
+        pass
     return h
 
 
